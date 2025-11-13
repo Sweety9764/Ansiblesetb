@@ -1,0 +1,27 @@
+---
+- name: Deploy Nginx configuration
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Copy Nginx configuration
+      ansible.builtin.template:
+        src: ../templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/example.com.conf
+
+    - name: Enable site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/example.com.conf
+        dest: /etc/nginx/sites-enabled/example.com.conf
+        state: link
+        force: true
+
+    - name: Remove default site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+

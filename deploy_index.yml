@@ -1,0 +1,10 @@
+---
+- name: Deploy custom index.html
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Copy index.html.j2 to web root
+      ansible.builtin.template:
+        src: ../templates/index.html.j2
+        dest: /var/www/html/index.nginx-debian.html
+
